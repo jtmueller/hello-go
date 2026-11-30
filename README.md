@@ -6,7 +6,7 @@ A small todo app showing a hypermedia-style full-stack setup:
 - **[Templ](https://templ.guide)** renders type-safe HTML components.
 - **[HTMX](https://htmx.org)** talks to the server and swaps HTML fragments.
 - **[Alpine.js](https://alpinejs.dev)** handles small client-only UI state.
-- **[Tailwind CSS](https://tailwindcss.com)** does all styling.
+- **[Tailwind CSS](https://tailwindcss.com)** with **[daisyUI](https://daisyui.com)** components does all styling.
 
 There is no JSON API and no JavaScript build step. The server returns HTML.
 
@@ -107,10 +107,11 @@ re-read of the view inside one `Store.InTx` transaction; a store error is
 logged and returned as HTTP 500. The SQL is plain, so moving to another
 database means rewriting `model/store.go` only.
 
-**Styling.** Tailwind v4 scans the `.templ` files for utility classes and
-writes `static/app.css`, served from `/static/`. Dark mode is class-based
-(`dark:` variants, toggled on `<html>` by Alpine); an `htmx-request` variant
-is defined for in-flight styling.
+**Styling.** Tailwind v4 with the daisyUI plugin (`assets/daisyui.mjs`)
+scans the `.templ` files for utility and component classes and writes
+`static/app.css`, served from `/static/`. Dark mode uses daisyUI themes:
+Alpine sets `data-theme` on `<html>` to `light` or `dark`; an
+`htmx-request` variant is defined for in-flight styling.
 
 **Vendored scripts.** HTMX and Alpine are served from `static/vendor/`, so the
 app works offline and has no runtime CDN dependency. To update, change
